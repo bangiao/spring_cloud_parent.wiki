@@ -133,7 +133,7 @@ public class MyAutoConfiguration {
          - 用来比较application,yml中的value值
       -  matchIfMissing属性 
          -  用来表示如果application.yml中没有写配置的情况下，是否加载我们的自动配置类 
-            - ![image.png](https://cdn.nlark.com/yuque/0/2022/png/22744322/1667499908740-4c85b8ce-5c7e-424f-b8db-cfd8204c7e7e.png#clientId=u0b097d4a-8ffe-4&crop=0&crop=0&crop=1&crop=1&from=paste&height=227&id=u0f3a8df5&margin=%5Bobject%20Object%5D&name=image.png&originHeight=227&originWidth=240&originalType=binary&ratio=1&rotation=0&showTitle=false&size=9852&status=done&style=none&taskId=u4ce21d70-a768-4693-9232-d06465c8656&title=&width=240)
+            - ![image.png](https://p1-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/acf536a6bff3476293c3be5176fa3cdc~tplv-k3u1fbpfcp-watermark.image?)
             - 这种情况是否自动加载该模块？
             - true：加载
             - false：不加载
@@ -334,10 +334,10 @@ public class MyServerProperties {
       - Spring Boot的配置文件处理是相当灵活的，通常情况下，可能存在未与@ConfigurationProperties Bean绑定的属性。你也可能需要调整现有键的一些属性。为了支持这种情况并让你提供自定义的 "提示"，注解处理器自动将META-INF/additional-spring-configuration-metadata.json中的项目合并到主元数据文件中。
       - 如果你引用了一个已经被自动检测到的属性，那么描述、默认值和废弃信息将被覆盖，如果指定的话。如果手动属性声明在当前模块中没有被识别，它将被作为一个新的属性添加。
       - additional-spring-configuration-metadata.json文件的格式与常规的spring-configuration-metadata.json完全相同。附加属性文件是可选的。如果你没有任何附加属性，请不要添加该文件。
--  "autoconfigure "模块 
-   -  autoconfigure模块包含了开始使用该库所需的一切。它还可能包含配置键的定义（如@ConfigurationProperties）和任何可用于进一步定制组件初始化方式的回调接口。 
-      - 你应该把对库的依赖标记为可选的，这样你就可以更容易地把自动配置模块纳入你的项目中。如果你这样做，该库就不会被提供，而且在默认情况下，Spring Boot会退缩。
-   -  Spring Boot使用注释处理器来收集元数据文件（META-INF/spring-autoconfigure-metadata.properties）中的自动配置条件。如果该文件存在，它被用来急切地过滤不匹配的自动配置，这将改善启动时间。建议在包含自动配置的模块中添加以下依赖关系。
+- "autoconfigure "模块 
+  -  autoconfigure模块包含了开始使用该库所需的一切。它还可能包含配置键的定义（如@ConfigurationProperties）和任何可用于进一步定制组件初始化方式的回调接口。 
+     - 你应该把对库的依赖标记为可选的，这样你就可以更容易地把自动配置模块纳入你的项目中。如果你这样做，该库就不会被提供，而且在默认情况下，Spring Boot会退缩。
+  -  Spring Boot使用注释处理器来收集元数据文件（META-INF/spring-autoconfigure-metadata.properties）中的自动配置条件。如果该文件存在，它被用来急切地过滤不匹配的自动配置，这将改善启动时间。建议在包含自动配置的模块中添加以下依赖关系。
 
 ```xml
 <dependency>
@@ -1207,8 +1207,8 @@ public class JasyncAutoConfiguration {
  - 只能被spring.factories 或者 @import注解被spring注入
  - 所以我把@AutoConfiguration注释掉了
 
-  -  创建META-INF/spring.factories 
-     -  内容
+  - 创建META-INF/spring.factories 
+    -  内容
 
 
 
@@ -1292,4 +1292,3 @@ import org.springframework.context.annotation.Import;
 public class ExampleAutoConfiguration {
 }
 ```
-

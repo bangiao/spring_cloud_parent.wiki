@@ -53,7 +53,7 @@ public class SPIDemo {
 -  了解自动配置的 Bean<br />你可以浏览到spring-boot-autoconfigure的源码以查看Spring提供的@Configuration类（请参阅 META-INF/spring.factories 文件）。 
    - 自动配置由标准的@Configuration类实现
    - 当自动配置类需要被使用时，添加@Conditional去约束它
-   - 通常，自动配置类使用 [@ConditionalOnClass ](/ConditionalOnClass ) 和 @ConditionalOnMissingBean 注解。 
+   - 通常，自动配置类使用 @ConditionalOnClass 和 @ConditionalOnMissingBean 注解。 
    - 这确保自动配置只在有关类被找到且你没有定义你自己的@Configuration时适用。
 -  定位自动配置 
    -  spring boot 检测在你发布的jar包中META-INF/spring.factories文件的存在。该文件需要在EnableConfiguration key下面列出你的配置类，就像下列例子显示
@@ -69,20 +69,20 @@ com.mycorp.libx.autoconfigure.LibXWebAutoConfiguration
       - 确保他们被定义在特定（或者说独立的不被Spring自己按扫描到的）的包空间
       - 不要被组件扫描的方式扫描到自动配置包，而是@Import注解主动导入
    -  如果你提供特定的web配置，你的类可能需要在WebMvcAutoConfiguration之后加载。 
-   -  如果你的配置需要以特定的顺序加载，你可以使用[@AutoConfigureAfter ](/AutoConfigureAfter ) or @AutoConfigureBefore注解。  
+   -  如果你的配置需要以特定的顺序加载，你可以使用@AutoConfigureAfter or @AutoConfigureBefore注解。  
    -  记住这种方式保证的顺序不能被SpringBoot的组件扫描注解扫描，而是使用spring.factories或者@import注解导入 
       - 否则你会发现顺序不生效
-   -  就像标准的@Configuration类一样，自动配置类被加载的循序只影响他们Bean被定义的顺序。随后创建这些 bean 的顺序不受影响，由每个 bean 的依赖关系和任何 [@DependsOn ](/DependsOn ) 关系决定。  
+   -  就像标准的@Configuration类一样，自动配置类被加载的循序只影响他们Bean被定义的顺序。随后创建这些 bean 的顺序不受影响，由每个 bean 的依赖关系和任何 @DependsOn  关系决定。  
    -  如果你想要序排序特定的彼此不应该有任何直接了解的的自动配置。你也可以使用 @AutoConfigureOrder注解。该注解就像@Order注解一样有相同的语义，为自动配置类提供特定的顺序。 
 -  条件注解<br />你总是想要去包含一个或多个@Conditional注解在你的自动配置类上。@ConditionalOnMissingBean注解是一个常见例子，被用于在他们不满足于默认配置时，开发人员重写自动配置<br />spring boot 包含多个@Conditional注解，你可以在你的代码中，通过@Configuration类或者个人的[@Bean ](/Bean ) 方法重用这些注解。这些注解包括： <br />Class Conditions 类条件<br />Bean Conditions Bean条件<br />Property Conditions 属性条件<br />Resource Conditions 资源条件<br />Web Application Conditions web应用条件<br />SpEL Expression ConditionsSpEL SpEL表达式条件 
    -  Class Conditions 
       -  使用场景 
          - 一般用来表示你是否导入了某个模块
-      -  [@ConditionalOnClass ](/ConditionalOnClass ) and @ConditionalOnMissingClass注解类根据指定类的存在或者不存在而包含。 <br />由于注解元由ASM解析的事实，你可以使用value属性去引用真实的类，即使该类可能不存在于application的classpath上。<br />如果你比较喜欢使用字符串去指定类名，你也可以使用 name 属性。 
+      -  @ConditionalOnClass  and @ConditionalOnMissingClass注解类根据指定类的存在或者不存在而包含。 <br />由于注解元由ASM解析的事实，你可以使用value属性去引用真实的类，即使该类可能不存在于application的classpath上。<br />如果你比较喜欢使用字符串去指定类名，你也可以使用 name 属性。 
          - ![image.png](https://cdn.nlark.com/yuque/0/2022/png/22744322/1667499737449-4b39ce6f-6c65-4f9a-9054-6f0065652e11.png#clientId=u0b097d4a-8ffe-4&crop=0&crop=0&crop=1&crop=1&from=paste&height=106&id=u2d2e6b54&margin=%5Bobject%20Object%5D&name=image.png&originHeight=106&originWidth=326&originalType=binary&ratio=1&rotation=0&showTitle=false&size=32544&status=done&style=none&taskId=u30bb6497-0c62-44b6-af3a-053bba81738&title=&width=326)
-         - @ConditionalOnClass(ConnectionFactory.class) 和 [@ConditionalOnClass(name ](/ConditionalOnClass(name ) = "io.r2dbc.spi.ConnectionFactory") 
+         - @ConditionalOnClass(ConnectionFactory.class) 和 @ConditionalOnClass(name)
       -  @ConditionalOnClass的这种机制不适用于@Bean方法 
-         -  为了处理这种情况，可以使用单独的[@Configuration ](/Configuration ) 类来隔离条件，间接的使函数可以使用@ConditionalOnClass，如下例所示： 
+         -  为了处理这种情况，可以使用单独的Configuration 类来隔离条件，间接的使函数可以使用@ConditionalOnClass，如下例所示： 
 
 ```java
 @Configuration(proxyBeanMethods = false)
@@ -107,7 +107,7 @@ public class MyAutoConfiguration {
       -  使用场景 
          -  主要用来判断Bean是否已经存在 
             - ![image.png](https://cdn.nlark.com/yuque/0/2022/png/22744322/1667499869508-d99b340f-3eaf-44d7-9357-ae30582c4e29.png#clientId=u0b097d4a-8ffe-4&crop=0&crop=0&crop=1&crop=1&from=paste&height=339&id=u1c41af42&margin=%5Bobject%20Object%5D&name=image.png&originHeight=339&originWidth=825&originalType=binary&ratio=1&rotation=0&showTitle=false&size=59980&status=done&style=none&taskId=uc68622e4-6996-4602-ab61-780cdd2eeec&title=&width=825)
-      -  [@ConditionalOnBean ](/ConditionalOnBean ) 和 @ConditionalOnMissingBean注解让bean根据指定的bean的存在与否而包含。你可以使用 value 属性借助类型指定beans 或者 使用name安装名称去指定beans。search属性可以让你限制搜索Bean时应考虑的ApplicationContext层次结构。  
+      -  @ConditionalOnBean 和 @ConditionalOnMissingBean注解让bean根据指定的bean的存在与否而包含。你可以使用 value 属性借助类型指定beans 或者 使用name安装名称去指定beans。search属性可以让你限制搜索Bean时应考虑的ApplicationContext层次结构。  
       -  当注解在@Bean标注的方法上时，目标类型默认返回方法的类型，
 
 ```java
@@ -173,11 +173,11 @@ public class ExampleProperties {
 
 ```
 
-      -  如果你在你的项目中使用AspectJ，你需要确保注解处理器只运行一次。有几种方法可以做到这一点。在Maven中，你可以明确配置maven-apt-plugin，只在那里添加对注释处理器的依赖。你也可以让AspectJ插件运行所有处理，并在maven-compiler-plugin配置中禁用注释处理，如下所示 
-      -  如果你在项目中使用Lombok，你需要确保其注释处理器在spring-boot-configuration-processor之前运行。要用Maven做到这一点，你可以使用Maven编译器插件的annotationProcessors属性按正确顺序列出注释处理器。如果不使用该属性，注释处理器由classpath上的可用依赖项拾取，请确保lombok依赖项定义在spring-boot-configuration-processor依赖项之前。 
+  -  如果你在你的项目中使用AspectJ，你需要确保注解处理器只运行一次。有几种方法可以做到这一点。在Maven中，你可以明确配置maven-apt-plugin，只在那里添加对注释处理器的依赖。你也可以让AspectJ插件运行所有处理，并在maven-compiler-plugin配置中禁用注释处理，如下所示 
+  -  如果你在项目中使用Lombok，你需要确保其注释处理器在spring-boot-configuration-processor之前运行。要用Maven做到这一点，你可以使用Maven编译器插件的annotationProcessors属性按正确顺序列出注释处理器。如果不使用该属性，注释处理器由classpath上的可用依赖项拾取，请确保lombok依赖项定义在spring-boot-configuration-processor依赖项之前。 
 
    -  自动元数据生成 
-      -  @ConfigurationProperties 注释的类和方法。如果该类也被@ConstructorBinding注解，那么预计会有一个构造函数，并且每个构造函数参数会创建一个属性。否则，属性是通过标准的getter和setter的存在来发现的，并对集合和map类型进行特殊处理（即使只有一个getter存在，也会被发现）。注解处理器也支持使用@Data、@Value、@Getter和[@Setter ](/Setter ) lombok注释。 
+      -  @ConfigurationProperties 注释的类和方法。如果该类也被@ConstructorBinding注解，那么预计会有一个构造函数，并且每个构造函数参数会创建一个属性。否则，属性是通过标准的getter和setter的存在来发现的，并对集合和map类型进行特殊处理（即使只有一个getter存在，也会被发现）。注解处理器也支持使用@Data、@Value、@Getter和@Setter lombok注释。 
 
 ```java
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -226,7 +226,7 @@ public class MyServerProperties {
     // fold:off
 ```
 
-      -  注释处理器应用一些启发式方法来从源模型中提取默认值。默认值必须以静态方式提供。特别是，不要引用另一个类中定义的常量。另外，注释处理器不能自动检测 Enums 和 Collectionss 的默认值。对于无法检测到默认值的情况，应提供手动元数据。考虑以下示例
+- 注释处理器应用一些启发式方法来从源模型中提取默认值。默认值必须以静态方式提供。特别是，不要引用另一个类中定义的常量。另外，注释处理器不能自动检测 Enums 和 Collectionss 的默认值。对于无法检测到默认值的情况，应提供手动元数据。考虑以下示例
 
 ```java
 import java.util.ArrayList;
@@ -262,7 +262,7 @@ public class MyMessagingProperties {
 
 ```
 
-      -  为了记录上述类中属性的默认值，您可以将以下内容添加到模块的手动元数据中：
+- 为了记录上述类中属性的默认值，您可以将以下内容添加到模块的手动元数据中：
 
 ```json
 {"properties": [
@@ -327,8 +327,8 @@ public class MyServerProperties {
 
 ```
 
-         - 前面的例子为my.server.name、my.server.host.ip和my.server.host.port属性产生元数据信息。你可以在一个字段上使用@NestedConfigurationProperty注解来表示一个普通的（非内部）类应该被当作是嵌套的。
-         - 这对集合和map没有影响，因为这些类型被自动识别，并且为它们中的每一个生成一个元数据属性。
+ - 前面的例子为my.server.name、my.server.host.ip和my.server.host.port属性产生元数据信息。你可以在一个字段上使用@NestedConfigurationProperty注解来表示一个普通的（非内部）类应该被当作是嵌套的。
+ - 这对集合和map没有影响，因为这些类型被自动识别，并且为它们中的每一个生成一个元数据属性。
 
    -  添加额外的元数据 
       - Spring Boot的配置文件处理是相当灵活的，通常情况下，可能存在未与@ConfigurationProperties Bean绑定的属性。你也可能需要调整现有键的一些属性。为了支持这种情况并让你提供自定义的 "提示"，注解处理器自动将META-INF/additional-spring-configuration-metadata.json中的项目合并到主元数据文件中。
@@ -427,10 +427,9 @@ org.springframework.boot.autoconfigure.data.r2dbc.R2dbcRepositoriesAutoConfigura
 org.springframework.boot.autoconfigure.data.r2dbc.R2dbcRepositoriesAutoConfiguration.ConditionalOnClass=io.r2dbc.spi.ConnectionFactory,org.springframework.data.r2dbc.repository.R2dbcRepository
 ```
 
-      - <br />
-      - 这个文件需要手动创建
-      - 在启动时会读取这个文件，先根据条件情况加载，这样不会出现任何配置类都加载一边的情况，加快spring启动的速度
-      - spring-boot会通过spring-boot的SPI机制，获得所有自动装配配置主类信息
+  - 这个文件需要手动创建
+  - 在启动时会读取这个文件，先根据条件情况加载，这样不会出现任何配置类都加载一边的情况，加快spring启动的速度
+  - spring-boot会通过spring-boot的SPI机制，获得所有自动装配配置主类信息
 
 ### 项目结构
 
@@ -765,7 +764,7 @@ import java.util.Random;
 
 ```
 
-      -  properties类
+- properties类
 
 ```java
 package com.zhazha.autoconfiguration.config;
@@ -780,7 +779,7 @@ public class ExampleProperties {
 }
 ```
 
-      -  加载类
+- 加载类
 
 ```java
 package com.zhazha.autoconfiguration.module;
@@ -802,7 +801,7 @@ public class ExampleModuleLoader implements ImportBeanDefinitionRegistrar {
 }
 ```
 
-         -  核心代码 
+- 核心代码 
 
 ```java
 ClassPathBeanDefinitionScanner scanner = new ClassPathBeanDefinitionScanner(registry);
@@ -810,10 +809,10 @@ int scan = scanner.scan(ModuleApplication.class.getPackageName());
 System.err.println("example-autoconfiguration 模块加载了 " + scan + "个类");
 ```
 
+ -  就是不知道这种方式加载的类是否存在问题 
+ -  是否还有更优解 
 
-         -  就是不知道这种方式加载的类是否存在问题 
-         -  是否还有更优解 
-      -  自动配置类
+  -  自动配置类
 
 ```java
 package com.zhazha.autoconfiguration.config;
@@ -831,22 +830,22 @@ public class ExampleAutoConfiguration {
 }
 ```
 
-      -  创建META-INF文件 
-         -  spring.factories
+  -  创建META-INF文件 
+     -  spring.factories
 
 ```java
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
   com.zhazha.autoconfiguration.config.ExampleAutoConfiguration
 ```
 
-         -  spring-autoconfigure-metadata.properties
+- spring-autoconfigure-metadata.properties
 
 ```java
 com.zhazha.autoconfiguration.config.ExampleAutoConfiguration=
 com.zhazha.autoconfiguration.config.ExampleAutoConfiguration.ConditionalOnClass=org.springframework.boot.SpringApplication
 ```
 
-      -  service
+- service
 
 ```java
 package com.zhazha.autoconfiguration.service;
@@ -863,7 +862,7 @@ public class ModuleService {
 }
 ```
 
-      -  controller
+- controller
 
 ```java
 package com.zhazha.autoconfiguration.controller;
@@ -892,7 +891,7 @@ public class Module01Controller {
 
 ```
 
-      -  启动类（可选）
+- 启动类（可选）
 
 ```java
 package com.zhazha.autoconfiguration;
@@ -946,9 +945,18 @@ public class ModuleApplication {
 
 ```
 
-      -  application.yml<br />server:<br />  port: 8080<br />com:<br />  zhazha:<br />    example:<br />      enable: true 
-         - 我们的自动配置项目在这里被启动
-      -  启动类
+```xml
+server:
+  port: 8080
+com:
+  zhazha:
+    example:
+      enable: true
+```
+
+- 我们的自动配置项目在这里被启动
+
+- 启动类
 
 ```java
 package com.zhazha.example;
@@ -966,7 +974,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
     }
 ```
 
-      -  controller
+- controller
 
 ```java
 package com.zhazha.example.controller;
@@ -1073,14 +1081,17 @@ public class IndexController {
 
 ```
 
-         -  
-            - 需要添加，防止maven报错
-            - 主要原因是：子模块的父项目不是原本的父项目，而是其他父项目
-            - 在这个例子中，我们子项目的父项目是spring-boot-parent，所以需要添加
-         -  true 
-            -  这个也是需要添加的 
-            -  maven的scope的编译模式会传递依赖，所以需要使用这项功能阻止依赖被传递到外部项目中（provider等模式不传递依赖） 
-            -  依赖
+
+
+ -  - 需要添加，防止maven报错
+    - 主要原因是：子模块的父项目不是原本的父项目，而是其他父项目
+    - 在这个例子中，我们子项目的父项目是spring-boot-parent，所以需要添加
+ -  true 
+    -  这个也是需要添加的 
+    -  maven的scope的编译模式会传递依赖，所以需要使用这项功能阻止依赖被传递到外部项目中（provider等模式不传递依赖） 
+    -  依赖
+
+
 
 ```xml
 <dependency>
@@ -1095,8 +1106,13 @@ public class IndexController {
 
 ```
 
-            -  而上面的两个包之所以不需要添加optional是因为需要有这两个包，外部需要有这两个包 
-      -  properties类
+
+
+- 而上面的两个包之所以不需要添加optional是因为需要有这两个包，外部需要有这两个包 
+
+  -  properties类
+
+
 
 ```java
 import lombok.Data;
@@ -1109,8 +1125,13 @@ public class JasyncProperties {
 } 
 ```
 
-         - 决定了配置最终是否在主项目中使用
-      -  自动配置类
+
+
+- 决定了配置最终是否在主项目中使用
+
+  -  自动配置类
+
+
 
 ```java
 import com.github.jasync.r2dbc.mysql.JasyncConnectionFactory;
@@ -1180,11 +1201,16 @@ public class JasyncAutoConfiguration {
 }
 ```
 
-         - 这个类不能被spring boot 组件扫描器扫描到
-         - 只能被spring.factories 或者 @import注解被spring注入
-         - 所以我把@AutoConfiguration注释掉了
-      -  创建META-INF/spring.factories 
-         -  内容
+
+
+ - 这个类不能被spring boot 组件扫描器扫描到
+ - 只能被spring.factories 或者 @import注解被spring注入
+ - 所以我把@AutoConfiguration注释掉了
+
+  -  创建META-INF/spring.factories 
+     -  内容
+
+
 
 ```java
 org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
@@ -1195,7 +1221,7 @@ org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
 
 ### 有什么变化？
 
--  新版本推荐使用@AutoConfiguration代替[@Configuration ](/Configuration )  
+-  新版本推荐使用@AutoConfiguration代替@Configuration  
    - Configuration注解还能使用就是了
 -  使用META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports代替META-INF/spring.factories 
    -  内容从key value变成value
@@ -1208,7 +1234,7 @@ com.mycorp.libx.autoconfigure.LibXWebAutoConfiguration
    -  还可以使用“#”添加你的注释 
    -  旧版本的spring.factories可能在未来的版本被放弃 
 -  使用@AutoConfiguration注解的before, beforeName, after and afterName属性来确定加载顺序 
-   - 当然 [@AutoConfigureBefore ](/AutoConfigureBefore ) and @AutoConfigureAfter这两个注解还可以使用 
+   - 当然 @AutoConfigureBefore and @AutoConfigureAfter这两个注解还可以使用 
    - before表示还未被加载的自动配置类
    - after表示已经被加载的自动配置类
    - 这里的还未和已经以被@AutoConfiguration注解的类被加载的那一瞬间为基准
@@ -1219,9 +1245,15 @@ com.mycorp.libx.autoconfigure.LibXWebAutoConfiguration
 
 ### 怎么做？
 
--  删除spring.factories改用org.springframework.boot.autoconfigure.AutoConfiguration.imports<br />`org.springframework.boot.autoconfigure.AutoConfiguration.imports`
-   -  内容<br />com.zhazha.autoconfiguration.config.ExampleAutoConfiguration 
--  修改自动配置类的注解
+- 删除spring.factories改用org.springframework.boot.autoconfigure.AutoConfiguration.imports
+
+  org.springframework.boot.autoconfigure.AutoConfiguration.imports
+
+  - 内容
+
+    com.zhazha.autoconfiguration.config.ExampleAutoConfiguration 
+
+- 修改自动配置类的注解
 
 ```java
 package com.zhazha.autoconfiguration.config;
@@ -1260,3 +1292,4 @@ import org.springframework.context.annotation.Import;
 public class ExampleAutoConfiguration {
 }
 ```
+
